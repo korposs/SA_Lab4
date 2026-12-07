@@ -1,0 +1,1112 @@
+{
+  "info": {
+    "_postman_id": "fbc96e36-745b-4dd8-bca0-94b76f1057e5",
+    "name": "ЛР5",
+    "description": "Учебная спецификация REST API планировщика задач ООО «Цифровой прорыв».",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59083048",
+    "_collection_link": "https://go.postman.co/collection/59083048-fbc96e36-745b-4dd8-bca0-94b76f1057e5?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "tasks",
+      "item": [
+        {
+          "name": "{id}",
+          "item": [
+            {
+              "name": "Получить задачу по идентификатору",
+              "event": [
+                {
+                  "listen": "test",
+                  "script": {
+                    "type": "text/javascript",
+                    "exec": [
+                      "",
+                      "const response = pm.response.json();",
+                      "",
+                      "pm.test(\"Статус-код 200 OK\", function () {",
+                      "    pm.response.to.have.status(200);",
+                      "});",
+                      "",
+                      "pm.test(\"ID задачи равен 101\", function () {",
+                      "    pm.expect(response.id).to.eql(101);",
+                      "});",
+                      "",
+                      "pm.test(\"Задача содержит основные поля\", function () {",
+                      "    pm.expect(response).to.have.property(\"title\");",
+                      "    pm.expect(response).to.have.property(\"description\");",
+                      "    pm.expect(response).to.have.property(\"deadline\");",
+                      "});",
+                      "",
+                      "pm.test(\"Название задачи корректное\", function () {",
+                      "    pm.expect(response.title).to.eql(\"Подготовить отчет\");",
+                      "});",
+                      "",
+                      "pm.test(\"Все связанные объекты присутствуют\", function () {",
+                      "    [\"project\", \"priority\", \"category\", \"status\", \"initiator\"]",
+                      "        .forEach(function (field) {",
+                      "            pm.expect(response).to.have.property(field);",
+                      "            pm.expect(response[field]).to.have.property(\"id\");",
+                      "            pm.expect(response[field]).to.have.property(\"name\");",
+                      "        });",
+                      "});",
+                      "",
+                      "pm.test(\"Статус задачи — Новая\", function () {",
+                      "    pm.expect(response.status.code).to.eql(\"NEW\");",
+                      "});",
+                      "",
+                      "pm.test(\"Инициатор — Иван Петров\", function () {",
+                      "    pm.expect(response.initiator.name).to.eql(\"Иван Петров\");",
+                      "});",
+                      ""
+                    ]
+                  }
+                }
+              ],
+              "request": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "https://5cc0da7d-8bc9-4a4f-b65e-cd97cae37877.mock.pstmn.io/api/v1/tasks/101",
+                  "protocol": "https",
+                  "host": [
+                    "5cc0da7d-8bc9-4a4f-b65e-cd97cae37877",
+                    "mock",
+                    "pstmn",
+                    "io"
+                  ],
+                  "path": [
+                    "api",
+                    "v1",
+                    "tasks",
+                    "101"
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Задача найдена",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/tasks/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "tasks",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2746",
+                          "description": "Идентификатор задачи"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 101,\n  \"title\": \"Подготовить отчет\",\n  \"description\": \"Проверить API\",\n  \"deadline\": \"2027-01-15\",\n  \"project\": {\n    \"id\": 1,\n    \"code\": \"PRJ1\",\n    \"name\": \"Планировщик задач\"\n  },\n  \"priority\": {\n    \"id\": 3,\n    \"code\": \"NORMAL\",\n    \"name\": \"Обычная\"\n  },\n  \"category\": {\n    \"id\": 2,\n    \"code\": \"DOC\",\n    \"name\": \"Документация\"\n  },\n  \"status\": {\n    \"id\": 1,\n    \"code\": \"NEW\",\n    \"name\": \"Новая\"\n  },\n  \"initiator\": {\n    \"id\": 1,\n    \"code\": \"EMP1\",\n    \"name\": \"Иван Петров\"\n  }\n}"
+                },
+                {
+                  "name": "Задача не найдена",
+                  "originalRequest": {
+                    "method": "GET",
+                    "header": [
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "url": {
+                      "raw": "{{baseUrl}}/tasks/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "tasks",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2746",
+                          "description": "Идентификатор задачи"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": \"string\",\n  \"message\": \"string\"\n}"
+                }
+              ]
+            },
+            {
+              "name": "Изменить задачу",
+              "request": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"status_id\": 2,\n  \"priority_id\": 2\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/tasks/:id",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "tasks",
+                    ":id"
+                  ],
+                  "variable": [
+                    {
+                      "key": "id",
+                      "value": "2746",
+                      "description": "Идентификатор задачи"
+                    }
+                  ]
+                }
+              },
+              "response": [
+                {
+                  "name": "Задача успешно изменена",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"status_id\": 2,\n  \"priority_id\": 2\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/tasks/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "tasks",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2746",
+                          "description": "Идентификатор задачи"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "OK",
+                  "code": 200,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"id\": 101,\n  \"title\": \"Подготовить отчет\",\n  \"description\": \"Проверить API\",\n  \"deadline\": \"2027-01-15\",\n  \"project\": {\n    \"id\": 1,\n    \"code\": \"PRJ1\",\n    \"name\": \"Планировщик задач\"\n  },\n  \"priority\": {\n    \"id\": 2,\n    \"code\": \"HIGH\",\n    \"name\": \"Высокая\"\n  },\n  \"category\": {\n    \"id\": 2,\n    \"code\": \"DOC\",\n    \"name\": \"Документация\"\n  },\n  \"status\": {\n    \"id\": 2,\n    \"code\": \"IN_PROGRESS\",\n    \"name\": \"В работе\"\n  },\n  \"initiator\": {\n    \"id\": 1,\n    \"code\": \"EMP1\",\n    \"name\": \"Иван Петров\"\n  }\n}"
+                },
+                {
+                  "name": "Задача не найдена",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "description": "Added as a part of security scheme: bearer",
+                        "key": "Authorization",
+                        "value": "Bearer <token>"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"status_id\": 2,\n  \"priority_id\": 2\n}",
+                      "options": {
+                        "raw": {
+                          "headerFamily": "json",
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "{{baseUrl}}/tasks/:id",
+                      "host": [
+                        "{{baseUrl}}"
+                      ],
+                      "path": [
+                        "tasks",
+                        ":id"
+                      ],
+                      "variable": [
+                        {
+                          "key": "id",
+                          "value": "2746",
+                          "description": "Идентификатор задачи"
+                        }
+                      ]
+                    }
+                  },
+                  "status": "Not Found",
+                  "code": 404,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": \"string\",\n  \"message\": \"string\"\n}"
+                },
+                {
+                  "name": "Ошибка проверки переданных данных",
+                  "originalRequest": {
+                    "method": "PATCH",
+                    "header": [
+                      {
+                        "key": "Content-Type",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Accept",
+                        "value": "application/json"
+                      },
+                      {
+                        "key": "Authorization",
+                        "value": "Bearer <token>",
+                        "description": "Added as a part of security scheme: bearer"
+                      }
+                    ],
+                    "body": {
+                      "mode": "raw",
+                      "raw": "{\n  \"status_id\": 2,\n  \"priority_id\": 2\n}",
+                      "options": {
+                        "raw": {
+                          "language": "json"
+                        }
+                      }
+                    },
+                    "url": {
+                      "raw": "https://5cc0da7d-8bc9-4a4f-b65e-cd97cae37877.mock.pstmn.io/api/v1/tasks/101",
+                      "protocol": "https",
+                      "host": [
+                        "5cc0da7d-8bc9-4a4f-b65e-cd97cae37877",
+                        "mock",
+                        "pstmn",
+                        "io"
+                      ],
+                      "path": [
+                        "api",
+                        "v1",
+                        "tasks",
+                        "101"
+                      ]
+                    }
+                  },
+                  "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+                  "code": 422,
+                  "_postman_previewlanguage": "json",
+                  "header": [
+                    {
+                      "key": "Content-Type",
+                      "value": "application/json"
+                    }
+                  ],
+                  "cookie": [],
+                  "body": "{\n  \"error\": \"VALIDATION_ERROR\",\n  \"details\": [\n    {\n      \"field\": \"title\",\n      \"message\": \"Поле является обязательным\"\n    }\n  ]\n}"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Получить список задач",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "https://5cc0da7d-8bc9-4a4f-b65e-cd97cae37877.mock.pstmn.io/api/v1/tasks",
+              "protocol": "https",
+              "host": [
+                "5cc0da7d-8bc9-4a4f-b65e-cd97cae37877",
+                "mock",
+                "pstmn",
+                "io"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "tasks"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Список задач получен",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/tasks?limit=20&offset=0&status_id=2746&priority_id=2746&project_id=2746&category_id=2746",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "tasks"
+                  ],
+                  "query": [
+                    {
+                      "description": "Максимальное количество записей",
+                      "key": "limit",
+                      "value": "20"
+                    },
+                    {
+                      "description": "Смещение относительно начала списка",
+                      "key": "offset",
+                      "value": "0"
+                    },
+                    {
+                      "key": "status_id",
+                      "value": "2746"
+                    },
+                    {
+                      "key": "priority_id",
+                      "value": "2746"
+                    },
+                    {
+                      "key": "project_id",
+                      "value": "2746"
+                    },
+                    {
+                      "key": "category_id",
+                      "value": "2746"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"items\": [\n    {\n      \"id\": 101,\n      \"title\": \"Подготовить отчет\",\n      \"description\": \"Проверить API\",\n      \"deadline\": \"2027-01-15\",\n      \"project\": {\n        \"id\": 1,\n        \"code\": \"PRJ1\",\n        \"name\": \"Планировщик задач\"\n      },\n      \"priority\": {\n        \"id\": 3,\n        \"code\": \"NORMAL\",\n        \"name\": \"Обычная\"\n      },\n      \"category\": {\n        \"id\": 2,\n        \"code\": \"DOC\",\n        \"name\": \"Документация\"\n      },\n      \"status\": {\n        \"id\": 1,\n        \"code\": \"NEW\",\n        \"name\": \"Новая\"\n      },\n      \"initiator\": {\n        \"id\": 1,\n        \"code\": \"EMP1\",\n        \"name\": \"Иван Петров\"\n      }\n    }\n  ],\n  \"total\": 1,\n  \"limit\": 20,\n  \"offset\": 0\n}"
+            }
+          ]
+        },
+        {
+          "name": "Создать задачу",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"initiator\": {\n    \"full_name\": \"Иван Петров\",\n    \"email\": \"ivan@example.com\"\n  },\n  \"project_id\": 1,\n  \"title\": \"Подготовить отчет\",\n  \"description\": \"Проверить API\",\n  \"priority_id\": 3,\n  \"category_id\": 2,\n  \"deadline\": \"2027-01-15\"\n}",
+              "options": {
+                "raw": {
+                  "headerFamily": "json",
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/tasks",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "tasks"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Задача успешно создана",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"initiator\": {\n    \"full_name\": \"Иван Петров\",\n    \"email\": \"ivan@example.com\"\n  },\n  \"project_id\": 1,\n  \"title\": \"Подготовить отчет\",\n  \"description\": \"Проверить API\",\n  \"priority_id\": 3,\n  \"category_id\": 2,\n  \"deadline\": \"2027-01-15\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/tasks",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "tasks"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"id\": 101,\n  \"title\": \"Подготовить отчет\",\n  \"description\": \"Проверить API\",\n  \"deadline\": \"2027-01-15\",\n  \"project\": {\n    \"id\": 1,\n    \"code\": \"PRJ1\",\n    \"name\": \"Планировщик задач\"\n  },\n  \"priority\": {\n    \"id\": 3,\n    \"code\": \"NORMAL\",\n    \"name\": \"Обычная\"\n  },\n  \"category\": {\n    \"id\": 2,\n    \"code\": \"DOC\",\n    \"name\": \"Документация\"\n  },\n  \"status\": {\n    \"id\": 1,\n    \"code\": \"NEW\",\n    \"name\": \"Новая\"\n  },\n  \"initiator\": {\n    \"id\": 1,\n    \"code\": \"EMP1\",\n    \"name\": \"Иван Петров\"\n  }\n}"
+            },
+            {
+              "name": "Ошибка проверки переданных данных",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"initiator\": {\n    \"full_name\": \"Иван Петров\",\n    \"email\": \"ivan@example.com\"\n  },\n  \"project_id\": 1,\n  \"title\": \"Подготовить отчет\",\n  \"description\": \"Проверить API\",\n  \"priority_id\": 3,\n  \"category_id\": 2,\n  \"deadline\": \"2027-01-15\"\n}",
+                  "options": {
+                    "raw": {
+                      "headerFamily": "json",
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "{{baseUrl}}/tasks",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "tasks"
+                  ]
+                }
+              },
+              "status": "Unprocessable Entity (WebDAV) (RFC 4918)",
+              "code": 422,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n  \"error\": \"VALIDATION_ERROR\",\n  \"details\": [\n    {\n      \"field\": \"title\",\n      \"message\": \"Поле является обязательным\"\n    }\n  ]\n}"
+            }
+          ]
+        },
+        {
+          "name": "Ошибка проверки переданных данных",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              },
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Authorization",
+                "value": "Bearer <token>",
+                "description": "Added as a part of security scheme: bearer"
+              },
+              {
+                "key": "x-mock-response-code",
+                "value": "422"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"status_id\": 2,\n  \"priority_id\": 2\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "https://5cc0da7d-8bc9-4a4f-b65e-cd97cae37877.mock.pstmn.io/api/v1/tasks/101",
+              "protocol": "https",
+              "host": [
+                "5cc0da7d-8bc9-4a4f-b65e-cd97cae37877",
+                "mock",
+                "pstmn",
+                "io"
+              ],
+              "path": [
+                "api",
+                "v1",
+                "tasks",
+                "101"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "statuses",
+      "item": [
+        {
+          "name": "Получить справочник статусов",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/statuses",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "statuses"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Справочник статусов",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/statuses",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "statuses"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 1,\n    \"code\": \"NEW\",\n    \"name\": \"Новая\"\n  },\n  {\n    \"id\": 2,\n    \"code\": \"IN_PROGRESS\",\n    \"name\": \"В работе\"\n  },\n  {\n    \"id\": 3,\n    \"code\": \"DONE\",\n    \"name\": \"Выполнена\"\n  }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "priorities",
+      "item": [
+        {
+          "name": "Получить справочник приоритетов",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/priorities",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "priorities"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Справочник приоритетов",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/priorities",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "priorities"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 1,\n    \"code\": \"URGENT\",\n    \"name\": \"Срочная\"\n  },\n  {\n    \"id\": 2,\n    \"code\": \"HIGH\",\n    \"name\": \"Высокая\"\n  },\n  {\n    \"id\": 3,\n    \"code\": \"NORMAL\",\n    \"name\": \"Обычная\"\n  },\n  {\n    \"id\": 4,\n    \"code\": \"LOW\",\n    \"name\": \"Низкая\"\n  }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "categories",
+      "item": [
+        {
+          "name": "Получить справочник категорий",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/categories",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "categories"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Справочник категорий",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/categories",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "categories"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 1,\n    \"code\": \"DEV\",\n    \"name\": \"Разработка\"\n  },\n  {\n    \"id\": 2,\n    \"code\": \"DOC\",\n    \"name\": \"Документация\"\n  }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "projects",
+      "item": [
+        {
+          "name": "Получить справочник проектов",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/projects?is_active=true",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "projects"
+              ],
+              "query": [
+                {
+                  "key": "is_active",
+                  "value": "true"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Справочник проектов",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/projects?is_active=true",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "projects"
+                  ],
+                  "query": [
+                    {
+                      "key": "is_active",
+                      "value": "true"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 1,\n    \"code\": \"PRJ1\",\n    \"name\": \"Планировщик задач\"\n  }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "employees",
+      "item": [
+        {
+          "name": "Получить список сотрудников",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/employees",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "employees"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Список сотрудников",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/employees",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 1,\n    \"code\": \"EMP1\",\n    \"name\": \"Иван Петров\",\n    \"role\": {\n      \"id\": 1,\n      \"code\": \"MANAGER\",\n      \"name\": \"Руководитель проекта\"\n    }\n  }\n]"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "roles",
+      "item": [
+        {
+          "name": "Получить справочник ролей",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/roles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "roles"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Справочник ролей",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "description": "Added as a part of security scheme: bearer",
+                    "key": "Authorization",
+                    "value": "Bearer <token>"
+                  }
+                ],
+                "url": {
+                  "raw": "{{baseUrl}}/roles",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "roles"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "cookie": [],
+              "body": "[\n  {\n    \"id\": 1,\n    \"code\": \"MANAGER\",\n    \"name\": \"Руководитель проекта\"\n  },\n  {\n    \"id\": 2,\n    \"code\": \"OFFICE\",\n    \"name\": \"Сотрудник проектного офиса\"\n  }\n]"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{bearerToken}}",
+        "type": "string"
+      }
+    ]
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "https://example.com/api/v1"
+    }
+  ]
+}
