@@ -1,0 +1,184 @@
+{
+  "info": {
+    "_postman_id": "e73b4bb0-a0fe-452f-944d-edccd09ff1ae",
+    "name": "ЛР №5 — проверка Postman Cloud",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "59083048",
+    "_collection_link": "https://go.postman.co/collection/59083048-e73b4bb0-a0fe-452f-944d-edccd09ff1ae?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "Список задач",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://5cc0da7d-8bc9-4a4f-b65e-cd97cae37877.mock.pstmn.io/api/v1/tasks?limit=20&offset=0",
+          "protocol": "https",
+          "host": [
+            "5cc0da7d-8bc9-4a4f-b65e-cd97cae37877",
+            "mock",
+            "pstmn",
+            "io"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "tasks"
+          ],
+          "query": [
+            {
+              "key": "limit",
+              "value": "20"
+            },
+            {
+              "key": "offset",
+              "value": "0"
+            }
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Задача № 101",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 200', () => pm.response.to.have.status(200));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "https://5cc0da7d-8bc9-4a4f-b65e-cd97cae37877.mock.pstmn.io/api/v1/tasks/101",
+          "protocol": "https",
+          "host": [
+            "5cc0da7d-8bc9-4a4f-b65e-cd97cae37877",
+            "mock",
+            "pstmn",
+            "io"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "tasks",
+            "101"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Создание задачи",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 201', () => pm.response.to.have.status(201));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-code",
+            "value": "201"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": {
+          "raw": "https://5cc0da7d-8bc9-4a4f-b65e-cd97cae37877.mock.pstmn.io/api/v1/tasks",
+          "protocol": "https",
+          "host": [
+            "5cc0da7d-8bc9-4a4f-b65e-cd97cae37877",
+            "mock",
+            "pstmn",
+            "io"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "tasks"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "Ошибка валидации",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('HTTP 422', () => pm.response.to.have.status(422));"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          },
+          {
+            "key": "x-mock-response-code",
+            "value": "422"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        },
+        "url": {
+          "raw": "https://5cc0da7d-8bc9-4a4f-b65e-cd97cae37877.mock.pstmn.io/api/v1/tasks",
+          "protocol": "https",
+          "host": [
+            "5cc0da7d-8bc9-4a4f-b65e-cd97cae37877",
+            "mock",
+            "pstmn",
+            "io"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "tasks"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}
